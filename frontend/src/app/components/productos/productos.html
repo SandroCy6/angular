@@ -1,0 +1,109 @@
+<div class="productos-container container mt-4">
+  <h1 class="text-center mb-4">Gestión de Productos</h1>
+
+  <!-- 🧾 Formulario CRUD -->
+  <div class="crud-form mb-5">
+    <h2>{{ editingId() ? 'Editar Producto' : 'Agregar Producto' }}</h2>
+
+    <form
+      (ngSubmit)="editingId() ? actualizarProducto() : crearProducto()"
+      #form="ngForm"
+      class="row g-2"
+    >
+      <div class="col-md-4">
+        <input
+          type="text"
+          [(ngModel)]="nuevoProducto.nombre"
+          name="nombre"
+          class="form-control"
+          placeholder="Nombre"
+          required
+        />
+      </div>
+      <div class="col-md-4">
+        <input
+          type="number"
+          [(ngModel)]="nuevoProducto.precio"
+          name="precio"
+          class="form-control"
+          placeholder="Precio"
+          step="0.01"
+          required
+        />
+      </div>
+      <div class="col-md-4">
+        <input
+          type="number"
+          [(ngModel)]="nuevoProducto.stock"
+          name="stock"
+          class="form-control"
+          placeholder="Stock"
+          required
+        />
+      </div>
+      <div class="col-12">
+        <textarea
+          [(ngModel)]="nuevoProducto.descripcion"
+          name="descripcion"
+          class="form-control"
+          placeholder="Descripción"
+        ></textarea>
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary me-2" type="submit" [disabled]="!form.valid">
+          {{ editingId() ? 'Actualizar' : 'Guardar' }}
+        </button>
+        <button
+          *ngIf="editingId()"
+          class="btn btn-secondary"
+          type="button"
+          (click)="cancelarEdicion()"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- 🔍 Buscador -->
+  <div class="mb-3">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Buscar producto..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="searchTerm.set($event)"
+    />
+  </div>
+
+  <!-- 🧩 Productos -->
+  <div class="row g-4">
+    <div class="col-12" *ngIf="productosFiltrados.length === 0">
+      <div class="alert alert-warning text-center">No se encontraron productos</div>
+    </div>
+
+    <div class="col-sm-6 col-md-4 col-lg-3" *ngFor="let producto of productosFiltrados">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ producto.nombre }}</h5>
+          <p class="card-text text-muted">{{ producto.descripcion }}</p>
+          <p><strong>Precio:</strong> ${{ producto.precio.toFixed(2) }}</p>
+          <p><strong>Stock:</strong> {{ producto.stock }}</p>
+        </div>
+        <div class="card-footer d-flex justify-content-between">
+          <button class="btn btn-success btn-sm" (click)="agregarAlCarrito(producto)">
+            Agregar 🛒
+          </button>
+          <div>
+            <button class="btn btn-warning btn-sm me-1" (click)="editarProducto(producto)">
+              Editar
+            </button>
+            <button class="btn btn-danger btn-sm" (click)="eliminarProducto(producto.id!)">
+              Eliminar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

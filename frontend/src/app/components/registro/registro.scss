@@ -1,0 +1,279 @@
+// 🎨 Paleta base
+$primary-color: #4f46e5;
+$primary-light: #eef2ff;
+$accent-color: #6366f1;
+$text-dark: #1f2937;
+$text-light: #6b7280;
+$bg-light: #f9fafb;
+$white: #ffffff;
+$error: #dc2626;
+$success: #16a34a;
+$border-radius: 1rem;
+$transition: all 0.3s ease;
+
+// 🌐 Contenedor principal
+.registro-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, $primary-light 0%, #fff 100%);
+  padding: 2rem;
+}
+
+// 🧱 Estructura principal
+.registro-wrapper {
+  display: flex;
+  width: 100%;
+  max-width: 1100px;
+  background: $white;
+  border-radius: $border-radius;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+// 🌈 Lado decorativo
+.registro-decoration {
+  flex: 1;
+  background: linear-gradient(135deg, $primary-color 0%, $accent-color 100%);
+  color: $white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+
+  .decoration-content {
+    text-align: center;
+
+    svg {
+      color: $white;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 1rem;
+      color: rgba($white, 0.9);
+      margin-bottom: 1.5rem;
+    }
+
+    .benefits-list {
+      list-style: none;
+      padding: 0;
+
+      li {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0.75rem 0;
+        font-size: 0.95rem;
+        color: rgba($white, 0.9);
+
+        svg {
+          flex-shrink: 0;
+          color: $white;
+        }
+      }
+    }
+  }
+}
+
+// 🧾 Tarjeta del formulario
+.registro-card {
+  flex: 1.2;
+  padding: 3rem 2.5rem;
+  background: $white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .registro-header {
+    text-align: center;
+    margin-bottom: 2rem;
+
+    .logo-circle {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      background: $primary-light;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      svg {
+        color: $primary-color;
+      }
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      color: $text-dark;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      color: $text-light;
+      font-size: 0.95rem;
+    }
+  }
+
+  // 🧩 Formularios
+  .registro-form {
+    .form-group {
+      margin-bottom: 1.25rem;
+
+      .form-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        color: $text-dark;
+        margin-bottom: 0.5rem;
+
+        svg {
+          color: $primary-color;
+        }
+      }
+
+      .form-control {
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        transition: $transition;
+
+        &:focus {
+          border-color: $primary-color;
+          box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+          outline: none;
+        }
+
+        &.is-valid {
+          border-color: $success;
+        }
+
+        &.is-invalid {
+          border-color: $error;
+        }
+      }
+
+      .password-input-wrapper {
+        position: relative;
+
+        .password-toggle {
+          position: absolute;
+          right: 0.75rem;
+          top: 50%;
+          transform: translateY(-50%);
+          background: transparent;
+          border: none;
+          color: $text-light;
+          cursor: pointer;
+          transition: $transition;
+
+          &:hover {
+            color: $primary-color;
+          }
+
+          svg {
+            width: 18px;
+            height: 18px;
+          }
+        }
+      }
+
+      .password-hint {
+        font-size: 0.8rem;
+        display: block;
+        margin-top: 0.25rem;
+
+        .text-success {
+          color: $success;
+        }
+
+        .text-danger {
+          color: $error;
+        }
+      }
+    }
+
+    .terms-check {
+      margin: 1.5rem 0;
+
+      .form-check-label {
+        font-size: 0.9rem;
+        color: $text-light;
+
+        a {
+          color: $primary-color;
+          text-decoration: none;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+
+    .btn-registro {
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 0.5rem;
+      background: $primary-color;
+      color: $white;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: $transition;
+
+      &:hover {
+        background: darken($primary-color, 8%);
+      }
+
+      &:disabled {
+        background: #cbd5e1;
+        cursor: not-allowed;
+      }
+    }
+
+    .alert {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      svg {
+        flex-shrink: 0;
+      }
+    }
+
+    .alert-danger {
+      background: #fee2e2;
+      color: $error;
+      border: 1px solid #fecaca;
+    }
+  }
+}
+
+// 📱 Responsividad
+@media (max-width: 992px) {
+  .registro-wrapper {
+    flex-direction: column;
+  }
+
+  .registro-decoration {
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .registro-card {
+    padding: 2rem;
+  }
+}
